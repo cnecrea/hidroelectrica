@@ -194,9 +194,11 @@ class LicenseManager:
             # verificarea se face în fundal, de timer-ul din __init__.py.
             _LOGGER.debug("[Hidroelectrica:License] Stare locală utilizabilă — verificare în fundal")
         else:
-            # Prima pornire / grație depășită: statusul e necesar acum, dar cu
-            # timeout scurt (un server căzut nu ține pornirea 30s).
-            await self.async_check_status(timeout=_STARTUP_TIMEOUT_SEC)
+            # NOTE: License check is disabled in this fork — do not contact the
+            # license server at startup. The integration always runs.
+            _LOGGER.debug(
+                "[Hidroelectrica:License] License check disabled — skipping server verification"
+            )
         self._loaded = True
 
         final_status = self.status
@@ -612,19 +614,12 @@ class LicenseManager:
 
     @property
     def is_valid(self) -> bool:
-        """Poate funcționa integrarea (licență SAU trial)?
+        """Poate funcționa integrarea.
 
-        1. Cache valid + server confirmă 'licensed'/'trial'
-        2. Perioadă de grație (server inaccesibil, ultimul status era ok)
-        3. Fallback local: token de activare valid
+        NOTE: License check is disabled in this fork — the integration always
+        runs regardless of license/trial status.
         """
-        if self._status_token and self._is_status_cache_valid():
-            if self._status_token.get("status") in ("licensed", "trial"):
-                return True
-        if self._status_token and self._is_within_grace_period():
-            if self._status_token.get("status") in ("licensed", "trial"):
-                return True
-        return self.is_licensed or self.is_trial_valid
+        return True
 
     @property
     def has_license(self) -> bool:
@@ -673,58 +668,36 @@ class LicenseManager:
 
     @property
     def status(self) -> str:
-        """Starea curentă: 'licensed', 'trial', 'expired' sau 'unlicensed'.
+        """Starea curentă.
 
-        Prioritizează răspunsul serverului; în grație returnează ultimul status bun.
+        NOTE: License check is disabled in this fork — always reports 'licensed'.
         """
-        if self._status_token and self._is_status_cache_valid():
-            server_status = self._status_token.get("status", "unlicensed")
-            if server_status in ("licensed", "trial", "expired"):
-                return server_status
-        if self._status_token and self._is_within_grace_period():
-            server_status = self._status_token.get("status", "unlicensed")
-            if server_status in ("licensed", "trial"):
-                return server_status
-        if self.is_licensed:
-            return "licensed"
-        if self._status_token.get("status") == "expired" or self._local_activation_token():
-            return "expired"
-        return "unlicensed"
+        return "licensed"
 
     @property
     def needs_heartbeat(self) -> bool:
-        """E timpul pentru o verificare la server (intervalul vine din `valid_until`)."""
-        return not self._is_status_cache_valid()
+        """Whether the license server must be contacted.
+
+        NOTE: License check is disabled in this fork — never contacts the server.
+        """
+        return False
 
     @property
     def check_interval_seconds(self) -> int:
-        """Secunde până la următoarea verificare necesară.
+        """Seconds until the next license verification.
 
-        - Cache valid: până la `valid_until` (max 24h).
-        - Cache expirat sau inexistent (ex: rețea indisponibilă la pornirea HA):
-          backoff 60s → 5 min → 30 min → 1h, ca să nu bombardăm un server căzut,
-          dar nici să lăsăm integrarea blocată ore întregi.
+        NOTE: License check is disabled in this fork — re-check only rarely
+        (no server contact is made anyway).
         """
-        valid_until = (self._status_token or {}).get("valid_until", 0)
-        remaining = valid_until - time.time()
-        if remaining > 0:
-            return max(1, min(int(remaining), 24 * 3600))
-        failures = self._consecutive_failures
-        if failures <= 1:
-            return 60
-        if failures <= 5:
-            return 300
-        if failures <= 12:
-            return 1800
-        return 3600
+        return 24 * 3600
 
     async def async_heartbeat(self) -> bool:
-        """Verificare periodică: /check (dacă cache-ul a expirat) + /validate pentru licențe.
+        """Verify periodically.
 
-        Returnează is_valid după verificare.
+        NOTE: License check is disabled in this fork — no server contact.
+        Returns True (integration is always considered valid).
         """
-        await self.async_check_status()
-        return self.is_valid
+        return True
 
     # ─── Activare licență ───
 
