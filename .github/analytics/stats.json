@@ -1,7 +1,7 @@
 {
   "repo": "",
   "prima_colectare": "",
-  "ultima_actualizare": "2026-12-04T06:40:35Z",
+  "ultima_actualizare": "2026-12-05T14:58:09Z",
   "zilnic": {
     "2026-03-01": {
       "clones_total": 2,
@@ -7617,7 +7617,11 @@
           "vizite": 1,
           "vizitatori_unici": 1
         }
-      ]
+      ],
+      "clones_total": 13,
+      "clones_unice": 10,
+      "views_total": 23,
+      "views_unice": 7
     },
     "2026-12-04": {
       "stars": 108,
@@ -7639,6 +7643,38 @@
           "sursa": "hubinteligent.org",
           "vizite": 12,
           "vizitatori_unici": 11
+        },
+        {
+          "sursa": "claude.ai",
+          "vizite": 1,
+          "vizitatori_unici": 1
+        }
+      ],
+      "clones_total": 23,
+      "clones_unice": 16,
+      "views_total": 7,
+      "views_unice": 7
+    },
+    "2026-12-05": {
+      "stars": 108,
+      "forks": 9,
+      "watchers": 1,
+      "open_issues": 0,
+      "referrers": [
+        {
+          "sursa": "Google",
+          "vizite": 32,
+          "vizitatori_unici": 23
+        },
+        {
+          "sursa": "github.com",
+          "vizite": 21,
+          "vizitatori_unici": 17
+        },
+        {
+          "sursa": "hubinteligent.org",
+          "vizite": 13,
+          "vizitatori_unici": 12
         },
         {
           "sursa": "claude.ai",
