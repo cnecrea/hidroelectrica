@@ -1,7 +1,7 @@
 {
   "repo": "",
   "prima_colectare": "",
-  "ultima_actualizare": "2026-12-16T01:46:59Z",
+  "ultima_actualizare": "2026-12-16T16:32:05Z",
   "zilnic": {
     "2026-03-01": {
       "clones_total": 2,
@@ -7983,6 +7983,12 @@
       "views_total": 4,
       "views_unice": 4
     },
+    "2026-12-14": {
+      "clones_total": 15,
+      "clones_unice": 10,
+      "views_total": 15,
+      "views_unice": 4
+    },
     "2026-12-15": {
       "stars": 109,
       "forks": 9,
@@ -8014,7 +8020,11 @@
           "vizite": 1,
           "vizitatori_unici": 1
         }
-      ]
+      ],
+      "clones_total": 12,
+      "clones_unice": 7,
+      "views_total": 6,
+      "views_unice": 4
     },
     "2026-12-16": {
       "stars": 109,
@@ -8024,26 +8034,26 @@
       "referrers": [
         {
           "sursa": "github.com",
-          "vizite": 19,
-          "vizitatori_unici": 14
+          "vizite": 23,
+          "vizitatori_unici": 18
         },
         {
           "sursa": "Google",
-          "vizite": 12,
-          "vizitatori_unici": 10
-        },
-        {
-          "sursa": "hubinteligent.org",
-          "vizite": 7,
+          "vizite": 8,
           "vizitatori_unici": 7
         },
         {
-          "sursa": "chatgpt.com",
+          "sursa": "hubinteligent.org",
+          "vizite": 8,
+          "vizitatori_unici": 7
+        },
+        {
+          "sursa": "Bing",
           "vizite": 1,
           "vizitatori_unici": 1
         },
         {
-          "sursa": "claude.ai",
+          "sursa": "chatgpt.com",
           "vizite": 1,
           "vizitatori_unici": 1
         }
