@@ -1,7 +1,7 @@
 {
   "repo": "",
   "prima_colectare": "",
-  "ultima_actualizare": "2027-01-01T14:16:28Z",
+  "ultima_actualizare": "2027-01-02T12:51:51Z",
   "zilnic": {
     "2026-03-01": {
       "clones_total": 2,
@@ -8588,6 +8588,38 @@
           "sursa": "hubinteligent.org",
           "vizite": 9,
           "vizitatori_unici": 8
+        },
+        {
+          "sursa": "infosec.press",
+          "vizite": 1,
+          "vizitatori_unici": 1
+        }
+      ],
+      "clones_total": 29,
+      "clones_unice": 22,
+      "views_total": 2,
+      "views_unice": 2
+    },
+    "2027-01-02": {
+      "stars": 111,
+      "forks": 8,
+      "watchers": 1,
+      "open_issues": 0,
+      "referrers": [
+        {
+          "sursa": "github.com",
+          "vizite": 26,
+          "vizitatori_unici": 17
+        },
+        {
+          "sursa": "Google",
+          "vizite": 17,
+          "vizitatori_unici": 13
+        },
+        {
+          "sursa": "hubinteligent.org",
+          "vizite": 7,
+          "vizitatori_unici": 6
         },
         {
           "sursa": "infosec.press",
